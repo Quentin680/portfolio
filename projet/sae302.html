@@ -112,7 +112,7 @@
                 <p>Le 8 novembre, la capture du serveur montre une écoute sur le port 5000 et trois connexions successives, malgré deux interruptions. Les captures de l’interface montrent la carte du carrefour et les statistiques reçues. Ce résultat valide le fonctionnement collectif de la chaîne client/serveur. Je suis désormais capable de programmer des sockets et des threads simples en Python, ce que je ne savais pas faire au début du projet. Je dois encore approfondir QThread, les conversions GPS et la vérification des codes complexes réalisés avec l’IA.</p>
                 <h4>Recul critique et méthode de vérification</h4>
                 <p>Avec le recul, notre principale erreur d’organisation a été de développer les modules séparément sans définir assez tôt leurs interfaces communes. Mes premiers tests sur deux VM ne suffisaient pas à garantir la compatibilité avec toute l’application. Si je recommençais, je définirais avec le groupe la structure JSON et les signatures des fonctions, puis je testerais une version minimale serveur → client → interface avant d’ajouter les fonctionnalités. Le serveur ne traite qu’un client à la fois et le décodage UTF-8 par bloc peut échouer si un caractère multioctet est fragmenté. Je prévoirais donc aussi des tests de fragmentation, de déconnexion et de reconnexion.</p>
-                <h3 class="sae-matrix-title texte-bleu">4. Liste des traces et des preuves (vérifiables)</h3>
+                <h3 class="sae-matrix-title texte-bleu">4. Liste des traces et des preuves</h3>
                 <div class="galerie-preuves">
                     <article class="preuve-card sae-code-proof bilan-carte--large" id="preuve-commit">
                         <div class="preuve-visuel">
