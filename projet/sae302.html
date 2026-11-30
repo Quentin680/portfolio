@@ -1,387 +1,426 @@
-
 <!DOCTYPE html>
 <html lang="fr">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="SAÉ 3.02 — communication TCP, GPS, compétences et analyse réflexive selon la méthode STAR.">
-
-    <title>Développer une application communicante | Quentin ALTINOK</title>
-
-    <link rel="stylesheet" href="../style.css">
-</head>
-
-<body class="body-projet">
-
-    <!-- ==================== NAVIGATION ==================== -->
-
-    <nav class="nav">
-        <div class="nav-interieur">
-
-            <a class="nav-logo" href="../index.html#accueil">
-                Q. ALTINOK
-            </a>
-
-            <ul class="nav-liens">
-                <li>
-                    <a href="../index.html#competences">Compétences</a>
-                </li>
-                <li>
-                    <a href="../index.html#projets">Projets</a>
-                </li>
-                <li>
-                    <a href="../index.html#bilan">Bilan</a>
-                </li>
-            </ul>
-
-            <div class="lang">
-                <a href="sae302.html" class="actif" aria-current="page">FR</a>
-                <span class="lang-sep">|</span>
-                <a href="sae302-en.html">EN</a>
-            </div>
-
-        </div>
-    </nav>
-
-
-    <!-- ==================== EN-TÊTE DU PROJET ==================== -->
-
-    <header class="projet-entete">
-        <div class="projet-entete-interieur">
-
-            <div class="projet-fil-ariane">
-                <a href="../index.html#projets">Projets</a>
-                <span class="projet-fil-sep">/</span>
-                SAÉ 3.02
-            </div>
-
-            <div class="projet-entete-meta">
-                <span class="projet-badge-comp">RT3 · Programmer</span>
-                <span class="projet-badge-sem">Semestre 3 · 2026–2027</span>
-            </div>
-
-            <h1>SAÉ 3.02 — Développer une application communicante</h1>
-
-            <p class="projet-entete-desc">
-                Simulation d’un carrefour intelligent avec priorité aux véhicules d’urgence.
-                Développement en trinôme d’une application client-serveur en Python.
-            </p>
-
-        </div>
-    </header>
-
-
-    <!-- ==================== CONTENU PRINCIPAL ==================== -->
-
-    <main class="projet-corps">
-
-        <!-- 1. PRÉSENTATION DU PROJET -->
-        <section class="bloc" id="presentation" aria-labelledby="titre-presentation">
-            <div class="bloc-titre">
-                <span class="bloc-num">1</span>
-                <h2 id="titre-presentation">Présentation du projet</h2>
-            </div>
-            <p><strong>Équipe :</strong> Zero Trust — Lucas Bucher, Benjamin Deiber et Quentin Altinok.<br>
-                <strong>Période :</strong> septembre à novembre 2026 · BUT 2 R&amp;T, IUT de Colmar.</p>
-            <p>Dans le cadre de la SAÉ 3.02, notre client fictif, responsable des véhicules d’urgence, souhaitait réduire leur temps de déplacement. Nous avons développé une maquette de carrefour connecté : lorsqu’un véhicule d’urgence est détecté à moins de 50 mètres d’un feu, son axe passe au vert et l’axe perpendiculaire au rouge.</p>
-            <p>La solution repose sur une architecture client-serveur conçue pour deux machines virtuelles Debian. La première exécute la simulation et enregistre les statistiques dans MariaDB. La seconde affiche la carte et le tableau de bord en PyQt6, grâce aux données reçues par TCP.</p>
-            <p><strong>Technologies :</strong> Python · Sockets TCP · JSON · QThread · PyQt6 · MariaDB · Debian · Bash · Git/GitHub.</p>
-            <div class="sources-grid">
-                <a class="source-card" href="#rt3"><strong>RT3 — Programmer</strong><span>Communication réseau et GPS</span></a>
-                <a class="source-card" href="#rt2"><strong>RT2 — Connecter</strong><span>Organisation du projet</span></a>
-                <a class="source-card" href="#rt1"><strong>RT1 — Administrer</strong><span>Travail en équipe</span></a>
-            </div>
-        </section>
-
-        <!-- 2. ARCHITECTURE ET RÉPARTITION DES TÂCHES -->
-        <section class="bloc" id="architecture" aria-labelledby="titre-architecture">
-            <div class="bloc-titre">
-                <span class="bloc-num">2</span>
-                <h2 id="titre-architecture">Architecture et répartition des tâches</h2>
-            </div>
-            <div class="architecture-grid">
-                <div class="arch-node">
-                    <span>VM1 · Debian</span>
-                    <strong>Moteur de simulation</strong>
-                    <p>Lucas : véhicules, feux et priorité.</p>
-                    <p>Benjamin : base MariaDB.</p>
-                    <strong class="arch-sub">Serveur TCP — ma partie</strong>
-                </div>
-                <div class="arch-link">
-                    <span>TCP · port 5000</span><strong>JSON + \n</strong><span>10 états/s</span>
-                </div>
-                <div class="arch-node">
-                    <span>VM2 · Debian</span>
-                    <strong>Client TCP — ma partie</strong>
-                    <p>QThread · signaux Qt</p>
-                    <strong class="arch-sub">Interface PyQt6 — Benjamin</strong>
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width,initial-scale=1" name="viewport">
+        <meta content="SAÉ 3.02 — communication TCP, GPS, compétences et analyse réflexive du travail personnel." name="description">
+        <title>Développer une application communicante | Quentin ALTINOK</title>
+        <link href="../style.css" rel="stylesheet">
+    </head>
+    <body class="body-projet sae302-page">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-interieur">
+                <a class="nav-logo" href="../index.html#accueil">Q. ALTINOK</a>
+                <ul class="nav-liens">
+                    <li><a href="../index.html#competences">Compétences</a></li>
+                    <li><a href="../index.html#projets">Projets</a></li>
+                    <li><a href="../index.html#bilan">Bilan</a></li>
+                </ul>
+                <div class="lang">
+                    <a aria-current="page" class="actif" href="sae302.html">FR</a>
                 </div>
             </div>
-            <p class="texte-gris">Schéma de l’architecture prévue et décrite dans le bilan du projet, et non une capture d’exécution. Le module GPS est utilisé pour les conversions nécessaires à l’affichage.</p>
-            <div class="roles-grid">
-                <div class="role-item"><strong>Lucas Bucher</strong><span>Modèles objets, moteur de simulation et documentation.</span></div>
-                <div class="role-item"><strong>Benjamin Deiber</strong><span>Interface graphique, base de données, scripts de déploiement, intégration finale et documentation.</span></div>
-                <div class="role-item"><strong>Ma contribution</strong><span>Réseau TCP, fonctions GPS, participation aux comptes rendus et réalisation de l’IA-graphie.</span></div>
-            </div>
-            <p>Benjamin a également participé à l’intégration du client réseau à l’interface graphique. Les fichiers finaux sont donc le résultat d’un travail collaboratif.</p>
-        </section>
-
-        <!-- 3. RT3 — PROGRAMMER -->
-        <section class="bloc" id="rt3" aria-labelledby="titre-rt3">
-            <div class="bloc-titre">
-                <span class="bloc-num">3</span>
-                <h2 id="titre-rt3">RT3 — Programmer</h2>
-            </div>
-            <p><strong>Créer des outils et applications informatiques pour les R&amp;T.</strong></p>
-            <h3>Apprentissage critique ciblé</h3>
-            <p><strong>AC23.03 — Utiliser un protocole réseau pour programmer une application client/serveur.</strong> Le développement des sockets TCP et l’échange des données JSON constituent le cœur de ma contribution.</p>
-            <h3>Composantes essentielles mobilisées</h3>
-            <ul>
-                <li><strong>CE3.01 :</strong> en étant à l’écoute des besoins du client — prise en compte du besoin de transmettre les états de simulation.</li>
-                <li><strong>CE3.02 :</strong> en documentant le travail réalisé — participation aux comptes rendus et réalisation de l’IA-graphie.</li>
-                <li><strong>CE3.03 :</strong> en utilisant les outils numériques à bon escient — GitHub et utilisation de l’IA avec prise de recul.</li>
-                <li><strong>CE3.04 :</strong> en choisissant les outils de développement adaptés — TCP, JSON et choix de QThread.</li>
-            </ul>
-            <h3>Mon expérience — Méthode STAR</h3>
-            <h3>S — Situation</h3>
-            <p>La simulation et l’interface graphique devaient fonctionner sur deux machines différentes. Au début du projet, mes connaissances sur les sockets et les threads étaient limitées. Je devais apprendre à faire communiquer des programmes Python sans bloquer l’affichage.</p>
-            <h3>T — Tâche</h3>
-            <p>J’étais responsable des modules réseau (serveur et client TCP) et des fonctions utilitaires GPS. Mon code devait être compatible avec le moteur de simulation de Lucas et l’interface de Benjamin.</p>
-            <h3>A — Action</h3>
-            <p>J’ai commencé par apprendre le fonctionnement des sockets Python, puis travaillé sur les fichiers <code>socket_server.py</code> et <code>socket_client.py</code>. TCP permet une transmission fiable et ordonnée des octets. JSON permet de structurer les positions des véhicules et l’état des feux. J’ai aussi participé au choix de QThread pour séparer la réception réseau de l’interface graphique. En parallèle, j’ai travaillé sur la formule de Haversine et les conversions GPS, avec l’aide de l’IA pour les fonctions les plus complexes.</p>
-            <h3>R — Résultat</h3>
-            <p>Dans la version finale, le serveur transmet les états au client sur le port 5000 et l’interface affiche les véhicules, les feux et les statistiques. Le module GPS participe au positionnement des véhicules. J’ai progressé sur les sockets, JSON et les threads, mais je dois encore renforcer mon autonomie sur ces notions et sur les calculs GPS.</p>
-            <h3>Difficultés rencontrées et solutions</h3>
-            <ul>
-                <li><strong>Serveur incompatible :</strong> une version ne correspondait pas au rôle attendu du serveur. Après les retours de Benjamin, j’ai adapté mon code au contrat d’intégration.</li>
-                <li><strong>Messages JSON incomplets :</strong> TCP est un flux d’octets. Un appel à <code>recv()</code> peut fournir une partie de message ou plusieurs messages. La solution collective utilise un tampon et un retour à la ligne pour ne décoder que les messages complets.</li>
-                <li><strong>Interface susceptible de se bloquer :</strong> la réception est réalisée dans un QThread et les données sont communiquées par signaux Qt. Benjamin a participé au raccordement à l’interface et à l’arrêt propre du thread.</li>
-            </ul>
-            <h3>Traces et preuves</h3>
-            <div class="galerie-preuves">
-                <article class="preuve-card">
-                    <div class="preuve-visuel"><strong>01</strong><span>AC23.03</span></div>
-                    <div class="preuve-detail">
-                        <h4>Serveur TCP</h4>
-                        <p>Le fichier serveur illustre l’écoute sur le port 5000, l’acceptation d’un client et l’envoi périodique des états. J’ai développé la partie serveur, puis adapté son fonctionnement lors de l’intégration.</p>
-                        <a href="https://github.com/debenji68/SAE-3.02/blob/main/projet_simulation/network/socket_server.py" target="_blank" rel="noopener noreferrer">Consulter socket_server.py ↗</a>
-                    </div>
-                </article>
-                <article class="preuve-card">
-                    <div class="preuve-visuel"><strong>02</strong><span>AC23.03</span></div>
-                    <div class="preuve-detail">
-                        <h4>Réception et découpage JSON</h4>
-                        <p>Le client reconstruit les messages complets à partir du flux TCP. Le code final permet d’illustrer cette solution collective au problème de fragmentation.</p>
-                        <a href="https://github.com/debenji68/SAE-3.02/blob/main/projet_simulation/network/socket_client.py" target="_blank" rel="noopener noreferrer">Consulter socket_client.py ↗</a>
-                    </div>
-                </article>
-                <article class="preuve-card">
-                    <div class="preuve-visuel"><strong>03</strong><span>CE3.04</span></div>
-                    <div class="preuve-detail">
-                        <h4>QThread et signaux Qt</h4>
-                        <p>Le client réseau est séparé du thread graphique. Ce choix technique évite que les opérations réseau bloquantes figent la fenêtre. L’intégration finale a été réalisée avec Benjamin.</p>
-                        <a href="https://github.com/debenji68/SAE-3.02/blob/main/projet_simulation/network/socket_client.py" target="_blank" rel="noopener noreferrer">Consulter le client réseau ↗</a>
-                    </div>
-                </article>
-                <article class="preuve-card">
-                    <div class="preuve-visuel"><strong>04</strong><span>Contribution technique</span></div>
-                    <div class="preuve-detail">
-                        <h4>Calculs et conversions GPS</h4>
-                        <p>Le module contient le calcul de distance de Haversine et les conversions entre mètres, coordonnées géographiques et pixels. Certaines fonctions complexes ont été réalisées avec l’aide de l’IA.</p>
-                        <a href="https://github.com/debenji68/SAE-3.02/blob/main/projet_simulation/utils/gps_utils.py" target="_blank" rel="noopener noreferrer">Consulter gps_utils.py ↗</a>
-                    </div>
-                </article>
-                <article class="preuve-card">
-                    <div class="preuve-visuel"><strong>05</strong><span>Contribution personnelle</span></div>
-                    <div class="preuve-detail">
-                        <h4>Historique des modifications</h4>
-                        <p>L’historique du dépôt permet de retrouver les modifications des différents membres. Il complète les sources finales, qui ne sont pas exclusivement mon travail.</p>
-                        <a href="https://github.com/debenji68/SAE-3.02/commits/main/" target="_blank" rel="noopener noreferrer">Consulter les commits ↗</a>
-                    </div>
-                </article>
-            </div>
-            <!-- Ajouter ici, si disponibles, des captures réelles ou des liens vers les commits personnels précis, avec une légende. -->
-        </section>
-
-        <!-- 4. RT2 — CONNECTER -->
-        <section class="bloc" id="rt2" aria-labelledby="titre-rt2">
-            <div class="bloc-titre">
-                <span class="bloc-num">4</span>
-                <h2 id="titre-rt2">RT2 — Connecter</h2>
-            </div>
-            <p><strong>Connecter les entreprises et les usagers.</strong></p>
-            <h3>Apprentissage critique ciblé</h3>
-            <p><strong>AC22.05 — Organiser un projet pour répondre au cahier des charges.</strong> J’ai contribué au suivi du projet et à la relecture des documents de cadrage.</p>
-            <h3>S — Situation</h3>
-            <p>Le projet devait être réalisé en trinôme sur plusieurs semaines, avec des échéances et des livrables à respecter. Le développement de nos modules devait avancer de manière cohérente.</p>
-            <h3>T — Tâche</h3>
-            <p>Participer au suivi de l’avancement par les comptes rendus hebdomadaires, et contribuer à la relecture et aux modifications du cahier des charges.</p>
-            <h3>A — Action</h3>
-            <p>J’ai participé à la rédaction des comptes rendus pour conserver une trace des tâches réalisées, des difficultés et des objectifs suivants. J’ai également relu et proposé des modifications au cahier des charges, élaboré principalement par Lucas.</p>
-            <h3>R — Résultat</h3>
-            <p>Les comptes rendus ont permis de conserver un historique du travail. Le bilan a cependant montré que l’intégration avait été sous-estimée dans le planning. Pour un prochain projet, je prévoirais dès le départ des créneaux de tests et d’intégration collective.</p>
-            <blockquote>« structurer le dépôt GitHub avec les premiers dossiers et fichiers du projet » ; « préciser davantage la répartition des tâches entre les membres du groupe ».</blockquote>
-            <p class="texte-gris">Extraits du compte rendu de la semaine du 14 au 18 septembre 2026 : ces éléments décrivent le travail collectif, et non une réalisation personnelle exclusive.</p>
-            <h3>Traces et preuves</h3>
-            <div class="galerie-preuves">
-                <article class="preuve-card">
-                    <div class="preuve-visuel"><strong>06</strong><span>AC22.05</span></div>
-                    <div class="preuve-detail">
-                        <h4>Comptes rendus hebdomadaires</h4>
-                        <p>Les comptes rendus donnent une trace des objectifs, des tâches et de la répartition du travail. Ma contribution porte notamment sur le suivi du projet.</p>
-                        <a href="https://github.com/debenji68/SAE-3.02/tree/main/livrables" target="_blank" rel="noopener noreferrer">Consulter les livrables ↗</a>
-                    </div>
-                </article>
-                <article class="preuve-card">
-                    <div class="preuve-visuel"><strong>07</strong><span>AC22.05</span></div>
-                    <div class="preuve-detail">
-                        <h4>Cahier des charges</h4>
-                        <p>Le cahier des charges présente le besoin du client, les fonctionnalités et les responsabilités. J’ai participé à sa relecture et à ses modifications.</p>
-                        <a href="https://github.com/debenji68/SAE-3.02/tree/main/livrables" target="_blank" rel="noopener noreferrer">Consulter le cahier des charges dans les livrables ↗</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 5. RT1 — ADMINISTRER -->
-        <section class="bloc" id="rt1" aria-labelledby="titre-rt1">
-            <div class="bloc-titre">
-                <span class="bloc-num">5</span>
-                <h2 id="titre-rt1">RT1 — Administrer</h2>
-            </div>
-            <p><strong>Administrer les réseaux et l’Internet.</strong></p>
-            <h3>Apprentissage critique ciblé</h3>
-            <p><strong>AC21.06 — Travailler en équipe pour développer ses compétences professionnelles.</strong> Cette compétence est illustrée par la coordination avec mes coéquipiers lors de l’intégration.</p>
-            <h3>S — Situation</h3>
-            <p>Nous avions décidé de développer les différents modules séparément avant de les réunir. Des incompatibilités sont apparues lors de l’intégration, même lorsque certaines parties fonctionnaient seules.</p>
-            <h3>T — Tâche</h3>
-            <p>Partager mon travail, comprendre les attentes des autres membres et adapter les modules réseau aux interfaces du projet.</p>
-            <h3>A — Action</h3>
-            <p>J’ai utilisé le dépôt GitHub commun pour partager mes modifications. Lorsque Benjamin m’a signalé les incompatibilités du serveur avec les autres modules, j’ai pris en compte ses retours et livré une version compatible avec le fonctionnement attendu. J’ai également regroupé les contributions de l’équipe pour réaliser l’IA-graphie et relu le bilan final rédigé par Benjamin.</p>
-            <h3>R — Résultat</h3>
-            <p>J’ai compris que la réussite d’un projet collectif dépend aussi des points de contact entre les modules : format JSON, noms de signaux et paramètres des fonctions. À l’avenir, je souhaite définir ces interfaces plus tôt et tester régulièrement une version de bout en bout.</p>
-            <h3>Traces et preuves</h3>
-            <div class="galerie-preuves">
-                <article class="preuve-card">
-                    <div class="preuve-visuel"><strong>08</strong><span>AC21.06</span></div>
-                    <div class="preuve-detail">
-                        <h4>Intégration du code dans le dépôt</h4>
-                        <p>Le dépôt final rassemble les travaux des trois membres. Les échanges avec Benjamin ont permis d’adapter le serveur au fonctionnement attendu par les autres modules.</p>
-                        <a href="https://github.com/debenji68/SAE-3.02/commits/main/" target="_blank" rel="noopener noreferrer">Consulter l’historique collectif ↗</a>
-                    </div>
-                </article>
-                <article class="preuve-card">
-                    <div class="preuve-visuel"><strong>09</strong><span>AC21.06</span></div>
-                    <div class="preuve-detail">
-                        <h4>Documentation collective</h4>
-                        <p>J’ai regroupé les contributions de mes coéquipiers pour réaliser l’IA-graphie et relu le bilan de Benjamin. Ces documents témoignent de notre travail de synthèse.</p>
-                        <a href="https://github.com/debenji68/SAE-3.02" target="_blank" rel="noopener noreferrer">Consulter la documentation du projet ↗</a>
-                    </div>
-                </article>
-            </div>
-            <!-- Une capture de l’échange avec Benjamin sur le contrat du serveur peut compléter cette preuve, avec son accord et sans données personnelles inutiles. -->
-        </section>
-
-        <!-- 6. UTILISATION DE L’INTELLIGENCE ARTIFICIELLE -->
-        <section class="bloc" id="ia" aria-labelledby="titre-ia">
-            <div class="bloc-titre">
-                <span class="bloc-num">6</span>
-                <h2 id="titre-ia">Utilisation de l’intelligence artificielle</h2>
-            </div>
-            <p>J’ai utilisé l’IA comme aide à l’apprentissage et au développement, notamment pour comprendre les sockets et les threads, identifier certaines erreurs et travailler sur les fonctions GPS complexes.</p>
-            <p>J’ai réalisé l’IA-graphie du groupe en reprenant les contributions rédigées par Lucas et Benjamin et en regroupant les informations relatives à nos usages. Je distingue mon travail personnel des corrections collectives et du code produit avec l’aide de l’IA.</p>
-            <p>Cette expérience m’a montré l’importance de vérifier les propositions de l’IA, de comprendre le code obtenu et de pouvoir le modifier et l’expliquer de manière autonome.</p>
-            <div class="sources-grid">
-                <a class="source-card" href="https://github.com/debenji68/SAE-3.02/blob/main/IAGraphie.pdf" target="_blank" rel="noopener noreferrer">
-                    <strong>IA-graphie</strong><span>Traçabilité des usages et des prompts ↗</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- 7. BILAN PERSONNEL ET AXES D’AMÉLIORATION -->
-        <section class="bloc" id="bilan" aria-labelledby="titre-bilan">
-            <div class="bloc-titre">
-                <span class="bloc-num">7</span>
-                <h2 id="titre-bilan">Bilan personnel et axes d’amélioration</h2>
-            </div>
-            <h3>Ce que j’ai appris</h3>
-            <p>Cette SAÉ m’a permis de progresser en programmation réseau avec Python, en sérialisation JSON et en programmation événementielle. J’ai également développé ma compréhension du travail collaboratif et du suivi d’un projet informatique.</p>
-            <h3>Limites du projet</h3>
-            <p>Le serveur final ne prend en charge qu’un client à la fois, avec possibilité de reconnexion. Le système V2V et le calcul d’itinéraire optimal n’ont pas été réalisés. Le chiffrement et l’authentification des échanges restent des améliorations à étudier : la maquette n’est pas présentée comme un service sécurisé exposable à Internet.</p>
-            <h3>Mes axes de progression</h3>
-            <ul>
-                <li>Être plus autonome dans la réalisation d’un serveur et d’un client TCP, ainsi que dans l’utilisation des threads.</li>
-                <li>Définir un contrat d’échange JSON commun avant le développement et tester la fragmentation ainsi que la reconnexion.</li>
-                <li>Prévoir l’intégration et les tests de bout en bout dès le début du projet.</li>
-                <li>Approfondir les fonctions GPS et vérifier systématiquement le code obtenu avec l’IA.</li>
-            </ul>
-            <p>Le suivi du projet par les comptes rendus a constitué une part importante de ma contribution. Pour mes prochains projets, je souhaite associer cette organisation à une meilleure autonomie technique.</p>
-        </section>
-
-        <!-- 8. LIVRABLES ET DOCUMENTATION -->
-        <section class="bloc" id="preuves" aria-labelledby="titre-preuves">
-            <div class="bloc-titre">
-                <span class="bloc-num">8</span>
-                <h2 id="titre-preuves">Livrables et documentation</h2>
-            </div>
-            <p>Les documents collectifs complètent les traces présentées sous chaque compétence. Ils permettent de confronter les objectifs initiaux aux réalisations et aux limites de la maquette.</p>
-            <div class="sources-grid">
-                <a class="source-card" href="https://github.com/debenji68/SAE-3.02" target="_blank" rel="noopener noreferrer">
-                    <strong>Dépôt GitHub — SAÉ 3.02</strong><span>Code et README du projet ↗</span>
-                </a>
-                <a class="source-card" href="https://github.com/debenji68/SAE-3.02/tree/main/livrables" target="_blank" rel="noopener noreferrer">
-                    <strong>Cahier des charges et comptes rendus</strong><span>Dossier des livrables ↗</span>
-                </a>
-                <a class="source-card" href="https://github.com/debenji68/SAE-3.02/blob/main/Bilan_Projet.pdf" target="_blank" rel="noopener noreferrer">
-                    <strong>Bilan du projet</strong><span>Résultats et analyse organisationnelle ↗</span>
-                </a>
-                <a class="source-card" href="https://github.com/debenji68/SAE-3.02/blob/main/IAGraphie.pdf" target="_blank" rel="noopener noreferrer">
-                    <strong>IA-graphie</strong><span>Utilisation des IA génératives ↗</span>
-                </a>
-            </div>
-            <!-- Insérer une capture authentique de l’application finale ici si disponible, avec date et légende. -->
-        </section>
-
-        <!-- 9. ENGLISH SUMMARY -->
-        <section class="bloc" id="english-summary" aria-labelledby="titre-english-summary">
-            <div class="bloc-titre">
-                <span class="bloc-num">9</span>
-                <h2 id="titre-english-summary">English summary</h2>
-            </div>
-            <div lang="en">
-                <p>During this project, our team developed a client-server application to simulate an intelligent road intersection and give priority to emergency vehicles.</p>
-                <p>My main responsibilities were TCP network communication, GPS-related functions and contributing to weekly project reports. I also helped document the team's use of artificial intelligence.</p>
-                <p>This project helped me improve my understanding of Python networking, JSON, multithreading and teamwork. It also highlighted the importance of early integration tests and understanding AI-generated code.</p>
-            </div>
-        </section>
-
-
-        <!-- ==================== NAVIGATION BAS DE PAGE ==================== -->
-
-        <nav class="nav-projets">
-
-            <a href="../index.html#projets">
-                ← Retour à tous les projets
-            </a>
-
-            <a href="https://github.com/Quentin680"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub ↗
-            </a>
-
         </nav>
+        <!-- En-tête du projet -->
+        <header class="projet-entete">
+            <div class="projet-entete-interieur">
+                <div class="projet-fil-ariane"><a href="../index.html#projets">Projets</a> <span class="projet-fil-sep">/</span> SAÉ 3.02</div>
+                <div class="projet-entete-meta">
+                    <span class="projet-badge-comp">RT3 · Programmer</span>
+                    <span class="projet-badge-sem">Semestre 3 · 2026–2027</span>
+                </div>
+                <h1>SAÉ 3.02 — Développer une application communicante</h1>
+                <p class="projet-entete-desc">Simulation d’un carrefour intelligent avec priorité aux véhicules d’urgence. Développement en trinôme d’une application client-serveur en Python.</p>
+            </div>
+        </header>
+        <!-- Contenu principal -->
+        <main class="projet-corps">
+            <!-- Présentation du projet -->
+            <section aria-labelledby="titre-presentation" class="bloc" id="presentation">
+                <div class="bloc-titre">
+                    <span class="bloc-num">1</span>
+                    <h2 id="titre-presentation">Présentation du projet</h2>
+                </div>
+                <p><strong>Équipe :</strong> Zero Trust — Lucas Bucher, Benjamin Deiber et Quentin Altinok.<br> <strong>Période :</strong> septembre à novembre 2026 · BUT 2 R&amp;T, IUT de Colmar.</p>
+                <p>Dans le cadre de la SAÉ 3.02, notre client fictif, responsable des véhicules d’urgence, souhaitait réduire leur temps de déplacement. Nous avons développé une maquette de carrefour connecté : lorsqu’un véhicule d’urgence est détecté à moins de 50 mètres d’un feu, son axe passe au vert et l’axe perpendiculaire au rouge.</p>
+                <p>La solution repose sur une architecture client-serveur conçue pour deux machines virtuelles Debian. La première exécute la simulation et enregistre les statistiques dans MariaDB. La seconde affiche la carte et le tableau de bord en PyQt6, grâce aux données reçues par TCP.</p>
+                <p><strong>Technologies :</strong> Python · Sockets TCP · JSON · QThread · PyQt6 · MariaDB · Debian · Bash · Git/GitHub.</p>
+                <p class="texte-gris">Référentiel : <a href="https://cache.media.enseignementsup-recherche.gouv.fr/file/SP4-MESRI-26-5-2022/16/0/spe617_annexe22_1426160.pdf" rel="noopener noreferrer" target="_blank">programme national du BUT Réseaux et Télécommunications</a>. Chaque fiche relie les apprentissages critiques à mes réalisations, à mes difficultés et aux preuves du projet.</p>
+                <div class="sources-grid">
+                    <a class="source-card" href="#rt3"><strong>RT3 — Programmer</strong><span>Communication réseau et GPS</span></a>
+                    <a class="source-card" href="#rt1"><strong>RT1 — Administrer</strong><span>Travail en équipe</span></a>
+                </div>
+            </section>
+            <!-- Architecture et répartition des tâches -->
+            <section aria-labelledby="titre-architecture" class="bloc" id="architecture">
+                <div class="bloc-titre">
+                    <span class="bloc-num">2</span>
+                    <h2 id="titre-architecture">Architecture et répartition des tâches</h2>
+                </div>
+                <!-- Images : adapter src et href si le nom change. -->
+                <figure class="sae-capture galerie-item">
+                    <a href="../images/sae302_architecture.png" rel="noopener noreferrer" target="_blank">
+                        <img alt="Architecture du projet : VM serveur, simulation et MariaDB, communication TCP sur le port 5000, VM cliente avec QThread et interface PyQt6, module GPS partagé." decoding="async" loading="lazy" src="../images/sae302_architecture.png">
+                    </a>
+                    <figcaption class="galerie-legende"><strong>Architecture de la maquette.</strong> Le bleu représente mon périmètre : réseau TCP et fonctions GPS. QThread, les signaux Qt et les calculs GPS ont été réalisés avec l’aide de l’IA. Benjamin a assuré l’intégration finale du client. Le moteur de simulation utilise MariaDB par l’intermédiaire du module de statistiques ; le serveur TCP diffuse les états vers le client, à raison d’environ dix états par seconde. Chaque état JSON est terminé par un retour à la ligne (<code>\n</code>). Schéma illustratif généré avec l’IA, et non une capture de l’infrastructure réelle.</figcaption>
+                </figure>
+                <div class="roles-grid">
+                    <div class="role-item">
+                        <strong>Lucas Bucher</strong>
+                        <span>Modèles objets, moteur de simulation et documentation.</span>
+                    </div>
+                    <div class="role-item">
+                        <strong>Benjamin Deiber</strong>
+                        <span>Interface graphique, base de données, scripts de déploiement, intégration finale et documentation.</span>
+                    </div>
+                    <div class="role-item">
+                        <strong>Ma contribution</strong>
+                        <span>Réseau TCP, fonctions GPS, rédaction des comptes rendus hebdomadaires et réalisation de l’IA-graphie.</span>
+                    </div>
+                </div>
+                <p>Benjamin a également participé à l’intégration du client réseau à l’interface graphique. Les fichiers finaux sont donc le résultat d’un travail collaboratif.</p>
+            </section>
+            <!-- RT3 — Programmer -->
+            <section aria-labelledby="titre-rt3" class="bloc" id="rt3">
+                <div class="bloc-titre">
+                    <span class="bloc-num">3</span>
+                    <h2 id="titre-rt3">RT3 — Programmer</h2>
+                </div>
+                <p><strong>Créer des outils et applications informatiques pour les R&amp;T.</strong></p>
+                <h3 class="sae-matrix-title texte-bleu">1. Contexte de la compétence &amp; situation professionnelle</h3>
+                <p>La simulation et l’interface graphique devaient fonctionner sur deux machines différentes. Au début du projet, mes connaissances sur les sockets et les threads étaient limitées. Je devais apprendre à faire communiquer des programmes Python sans bloquer l’affichage.</p>
+                <p>J’étais responsable des modules réseau (serveur et client TCP) et des fonctions utilitaires GPS. Mon code devait être compatible avec le moteur de simulation de Lucas et l’interface de Benjamin.</p>
+                <h3 class="sae-matrix-title texte-bleu">2. Apprentissages critiques (AC) ciblés</h3>
+                <p><strong>AC23.03 — Utiliser un protocole réseau pour programmer une application client/serveur</strong></p>
+                <p>J’ai mobilisé cet AC en développant les modules réseau qui relient le moteur de simulation à l’interface : connexion TCP, envoi d’états au format JSON, reconstruction des messages à la réception et transmission à l’interface via les signaux Qt. Le commit 58807b3, les extraits du réseau et la capture d’exécution permettent de relier ces notions à une réalisation concrète. Le GPS est une contribution complémentaire et non une preuve autonome de la maîtrise de TCP.</p>
+                <h3>Composantes essentielles mobilisées</h3>
+                <ul>
+                    <li><strong>CE3.02 :</strong> en documentant le travail réalisé — participation aux comptes rendus et réalisation de l’IA-graphie.</li>
+                    <li><strong>CE3.03 :</strong> en utilisant les outils numériques à bon escient — GitHub et utilisation de l’IA avec prise de recul.</li>
+                    <li><strong>CE3.04 :</strong> en choisissant les outils de développement adaptés — TCP, JSON et choix de QThread.</li>
+                </ul>
+                <h3 class="sae-matrix-title texte-bleu">3. Description réflexive de l’activité</h3>
+                <p>J’ai commencé par apprendre les bases des sockets Python. J’ai écrit seul les premières versions du serveur et du client avant de solliciter l’IA, puis je les ai testées sur deux machines virtuelles. Pour la première version du serveur, j’utilisais des véhicules fictifs. L’intégration au moteur de simulation a ensuite nécessité une nouvelle structure, afin de transmettre des données correspondant à l’état réel du carrefour.</p>
+                <p>J’ai retenu QThread parce que notre interface utilisait PyQt6. Cette classe et les signaux Qt permettent de séparer la réception réseau, qui peut être bloquante, du thread graphique. J’ai eu recours à l’IA pour coder cette partie. Benjamin a ensuite participé à l’intégration du client. J’ai également réalisé le module GPS avec l’aide de l’IA, aussi bien pour la classe Haversine que pour les conversions entre mètres, coordonnées géographiques et pixels.</p>
+                <h4>Difficultés rencontrées et solutions</h4>
+                <ul>
+                    <li><strong>Distinction entre serveur et client :</strong> une version du module serveur ne correspondait pas au rôle attendu (le bilan indique qu’elle se comportait comme un client). Benjamin m’a signalé le problème lors de l’intégration. J’ai retravaillé le serveur pour respecter le contrat commun : écouter, accepter la connexion du client et envoyer les états de simulation.</li>
+                    <li><strong>Délimitation des messages JSON :</strong> le bilan collectif signale que TCP ne fournit pas nécessairement un message complet par appel à <code>recv()</code>. La solution finale consiste à utiliser un retour à la ligne et un tampon de réception. Je retiens qu’il faut distinguer le flux TCP du format des messages applicatifs.</li>
+                    <li><strong>Interface susceptible de se bloquer :</strong> la réception est réalisée dans un QThread et les données sont communiquées par signaux Qt. Benjamin a participé au raccordement à l’interface et à l’arrêt propre du thread.</li>
+                </ul>
+                <p>Le 8 novembre, la capture du serveur montre une écoute sur le port 5000 et trois connexions successives, malgré deux interruptions. Les captures de l’interface montrent la carte du carrefour et les statistiques reçues. Ce résultat valide le fonctionnement collectif de la chaîne client/serveur. Je suis désormais capable de programmer des sockets et des threads simples en Python, ce que je ne savais pas faire au début du projet. Je dois encore approfondir QThread, les conversions GPS et la vérification des codes complexes réalisés avec l’IA.</p>
+                <h4>Recul critique et méthode de vérification</h4>
+                <p>Avec le recul, notre principale erreur d’organisation a été de développer les modules séparément sans définir assez tôt leurs interfaces communes. Mes premiers tests sur deux VM ne suffisaient pas à garantir la compatibilité avec toute l’application. Si je recommençais, je définirais avec le groupe la structure JSON et les signatures des fonctions, puis je testerais une version minimale serveur → client → interface avant d’ajouter les fonctionnalités. Le serveur ne traite qu’un client à la fois et le décodage UTF-8 par bloc peut échouer si un caractère multioctet est fragmenté. Je prévoirais donc aussi des tests de fragmentation, de déconnexion et de reconnexion.</p>
+                <h3 class="sae-matrix-title texte-bleu">4. Liste des traces et des preuves (vérifiables)</h3>
+                <div class="galerie-preuves">
+                    <article class="preuve-card sae-code-proof bilan-carte--large" id="preuve-commit">
+                        <div class="preuve-visuel">
+                            <strong>01</strong>
+                            <span>AC23.03 · commit personnel</span>
+                        </div>
+                        <div class="preuve-detail">
+                            <h4>Restructuration du serveur TCP — commit 58807b3</h4>
+                            <p><strong>Auteur :</strong> Quentin680. <strong>Fichier :</strong> <code>projet_simulation/network/socket_server.py</code>. Le diff montre 57 lignes ajoutées et 53 supprimées.</p>
+                            <p>Ma première version envoyait des véhicules fictifs à plusieurs clients à partir d’une liste. Dans ce commit, j’ai restructuré le serveur dans la classe <code>ServeurSimulation</code> et déplacé le démarrage dans la méthode <code>demarrer()</code>. L’adresse et le port deviennent des paramètres. Le serveur récupère maintenant l’état complet du moteur grâce à <code>sim.step()</code> et <code>sim.etat()</code>, puis l’envoie au client en JSON.</p>
+                            <p>Le format JSON terminé par un retour à la ligne existait déjà dans la première version ; il est conservé mais le contenu transmis devient un état complet de la simulation. La fréquence d’envoi est adaptée au pas de simulation. Le serveur accepte un client à la fois, puis revient en attente après une erreur d’envoi. Les blocs <code>with</code> ferment automatiquement les sockets.</p>
+                            <p><strong>Lien avec l’AC23.03 :</strong> ce commit démontre le passage d’un serveur d’essai à une brique client/serveur utilisant TCP, adaptée à un protocole applicatif commun. Il montre la configuration de la socket, l’établissement d’une connexion, la transmission de données structurées et la gestion des interruptions. Il constitue également une trace de l’adaptation de mon code aux besoins du groupe.</p>
+                            <p><a href="https://github.com/debenji68/SAE-3.02/commit/58807b341cde4fc8102d267a341018e051b86d82" rel="noopener noreferrer" target="_blank">Consulter le diff de mon commit 58807b3 ↗</a></p>
+                            <!-- À compléter : préciser l’aide de l’IA sur ce commit, si nécessaire. -->
+                        </div>
+                    </article>
 
-    </main>
+                    <article class="preuve-card sae-code-proof bilan-carte--large">
+                        <div class="preuve-visuel">
+                            <strong>02</strong>
+                            <span>AC23.03</span>
+                        </div>
+                        <div class="preuve-detail">
+                            <h4>Serveur TCP</h4>
+                            <p>Le fichier serveur illustre l’écoute sur le port 5000, l’acceptation d’un client et l’envoi périodique des états. J’ai développé la partie serveur, puis adapté son fonctionnement lors de l’intégration.</p>
+                            <p class="texte-gris">Extraits du code final du groupe (indentation externe retirée).</p>
+                            <pre class="sae-code synthese-bloc"><code>serveur.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+serveur.bind((self.host, self.port))
+serveur.listen(1)
 
+print(f"Serveur en écoute sur {self.host}:{self.port}")
 
-    <!-- ==================== PIED DE PAGE ==================== -->
+# Après une déconnexion, on attend une nouvelle connexion
+# en conservant la même instance de Simulation.
+while True:
+    print("En attente d'un client...")
+    client, adresse = serveur.accept()</code></pre>
+                            <pre class="sae-code synthese-bloc"><code>message = json.dumps(etat, ensure_ascii=False) + "\n"
 
-    <footer class="footer">
-        <p>Quentin ALTINOK · BUT R&amp;T · 2026</p>
-    </footer>
+try:
+    client.sendall(message.encode("utf-8"))
+except OSError as erreur:
+    print(f"Connexion interrompue : {erreur}")
+    break</code></pre>
+                            <p><strong>Analyse :</strong> Le serveur ouvre une socket TCP, écoute sur le port configuré (5000 par défaut), accepte un client et sérialise chaque état en JSON terminé par un retour à la ligne. En cas d’erreur d’envoi, il revient à l’attente d’un client. Il ne traite qu’un client à la fois.</p>
+                            <a href="https://github.com/debenji68/SAE-3.02/blob/main/projet_simulation/network/socket_server.py" rel="noopener noreferrer" target="_blank">Consulter socket_server.py ↗</a>
+                        </div>
+                    </article>
 
-</body>
+                    <article class="preuve-card sae-code-proof bilan-carte--large">
+                        <div class="preuve-visuel">
+                            <strong>03</strong>
+                            <span>AC23.03</span>
+                        </div>
+                        <div class="preuve-detail">
+                            <h4>Réception et découpage JSON</h4>
+                            <p>Le client reconstruit les messages complets à partir du flux TCP. Le code final permet d’illustrer cette solution collective au problème de fragmentation.</p>
+                            <p class="texte-gris">Extraits du code final du groupe (indentation externe retirée).</p>
+                            <pre class="sae-code synthese-bloc"><code>data = client.recv(4096)</code></pre>
+                            <pre class="sae-code synthese-bloc"><code>buffer += data.decode("utf-8")
 
+while "\n" in buffer:
+    texte, buffer = buffer.split("\n", 1)
+
+    if texte.strip():
+        try:
+            vehicule = json.loads(texte)
+            if isinstance(vehicule, dict):
+                self.state_received.emit(vehicule)
+        except json.JSONDecodeError:
+            self.error_received.emit("JSON incorrect")</code></pre>
+                            <p><strong>Analyse :</strong> Le tampon conserve les caractères non encore traités et permet de reconstituer les lignes JSON malgré la fragmentation du flux TCP. Une limite du code est le décodage UTF-8 de chaque bloc reçu : un caractère multioctet peut être coupé entre deux blocs. Un tampon d’octets ou un décodeur incrémental serait une amélioration.</p>
+                            <a href="https://github.com/debenji68/SAE-3.02/blob/main/projet_simulation/network/socket_client.py" rel="noopener noreferrer" target="_blank">Consulter socket_client.py ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="preuve-card sae-code-proof bilan-carte--large">
+                        <div class="preuve-visuel">
+                            <strong>04</strong>
+                            <span>CE3.04</span>
+                        </div>
+                        <div class="preuve-detail">
+                            <h4>QThread et signaux Qt</h4>
+                            <p>Le client réseau est séparé du thread graphique. Ce choix technique évite que les opérations réseau bloquantes figent la fenêtre. Je me suis aidé de l’IA pour coder cette partie. L’intégration finale a été réalisée avec Benjamin.</p>
+                            <p class="texte-gris">Extraits du code final du groupe (indentation externe retirée).</p>
+                            <p><code>class SocketClient(QThread):</code></p>
+                            <pre class="sae-code synthese-bloc"><code>state_received = pyqtSignal(dict)
+connection_changed = pyqtSignal(bool)
+error_received = pyqtSignal(str)</code></pre>
+                            <pre class="sae-code synthese-bloc"><code>if isinstance(vehicule, dict):
+    self.state_received.emit(vehicule)</code></pre>
+                            <p><strong>Analyse :</strong> SocketClient hérite de QThread. Les signaux transmettent l’état reçu, les changements de connexion et les erreurs vers les composants Qt sans modifier directement l’interface graphique depuis le thread réseau. Le raccordement final à l’interface a été réalisé avec Benjamin.</p>
+                            <a href="https://github.com/debenji68/SAE-3.02/blob/main/projet_simulation/network/socket_client.py" rel="noopener noreferrer" target="_blank">Consulter le client réseau ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="preuve-card sae-code-proof bilan-carte--large">
+                        <div class="preuve-visuel">
+                            <strong>05</strong>
+                            <span>Contribution technique</span>
+                        </div>
+                        <div class="preuve-detail">
+                            <h4>Calculs et conversions GPS</h4>
+                            <p>Le module contient le calcul de distance de Haversine et les conversions entre mètres, coordonnées géographiques et pixels. J’ai développé la classe Haversine et les fonctions de conversion avec l’aide de l’IA.</p>
+                            <p class="texte-gris">Extraits du code final du groupe (indentation externe retirée).</p>
+                            <pre class="sae-code synthese-bloc"><code>difference_lat, difference_lon = self.difference()
+
+a = (math.sin(difference_lat / 2) ** 2+ math.cos(self.lat1)* math.cos(self.lat2)* math.sin(difference_lon / 2) ** 2)
+c = 2 * math.atan2(math.sqrt(a),math.sqrt(1 - a))
+distance = RAYON_TERRE * c
+
+return distance</code></pre>
+                            <pre class="sae-code synthese-bloc"><code>x, y = gps_vers_metres(lat, lon, lat_ref, lon_ref)
+echelle = min(largeur, hauteur) / (2 * etendue_m)
+px = largeur / 2 + x * echelle
+py = hauteur / 2 - y * echelle
+return px, py</code></pre>
+                            <p><strong>Analyse :</strong> La formule de Haversine donne une distance en kilomètres, convertie en mètres par distance_metres(). La conversion GPS vers pixels centre le carrefour et inverse l’axe Y pour l’affichage. La classe Haversine et les conversions ont été développées avec l’aide de l’IA.</p>
+                            <p>Je ne dispose pas de résultat chiffré conservé pour mes essais GPS. Pour approfondir cette partie, je souhaite vérifier la distance entre deux points identiques (0 m) et entre deux points séparés de 0,001° en latitude (environ 111 m).</p>
+                            <!-- Facultatif : ajouter les résultats des tests GPS si réalisés. -->
+                            <a href="https://github.com/debenji68/SAE-3.02/blob/main/projet_simulation/utils/gps_utils.py" rel="noopener noreferrer" target="_blank">Consulter gps_utils.py ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="preuve-card">
+                        <div class="preuve-visuel">
+                            <strong>06</strong>
+                            <span>Contribution personnelle</span>
+                        </div>
+                        <div class="preuve-detail">
+                            <h4>Historique des modifications</h4>
+                            <p>Ma capture GitHub affiche 9 commits dans le dépôt de la SAÉ 3.02 : 1 en septembre et 8 en octobre 2026. Cette trace atteste de ma participation au dépôt, sans détailler le contenu de chaque modification. Les sources finales résultent d’un travail collaboratif.</p>
+                            <a href="https://github.com/debenji68/SAE-3.02/commits/main/?author=Quentin680" rel="noopener noreferrer" target="_blank">Historique GitHub filtré par mon compte ↗</a>
+                            <!-- À compléter : autres commits personnels, si disponibles. -->
+                        </div>
+                    </article>
+                </div>
+
+                <figure class="sae-capture galerie-item">
+                    <a href="../images/sae302_commits.png" rel="noopener noreferrer" target="_blank">
+                        <img alt="Historique GitHub : un commit en septembre et huit en octobre dans le dépôt SAE-3.02." decoding="async" loading="lazy" src="../images/sae302_commits.png">
+                    </a>
+                    <figcaption class="galerie-legende"><strong>Preuve — Mes contributions GitHub.</strong> Neuf commits visibles dans le dépôt de la SAÉ entre septembre et octobre 2026. Les commits des autres dépôts ne sont pas comptés. Cette capture complète les extraits de code, mais ne permet pas à elle seule d’attribuer chaque ligne à son auteur.</figcaption>
+                </figure>
+                <h3>Preuve d’exécution du serveur</h3>
+
+                <figure class="sae-capture galerie-item">
+                    <a href="../images/sae302_simu1.png" rel="noopener noreferrer" target="_blank">
+                        <img alt="Terminal Debian : serveur TCP en écoute sur le port 5000 et connexions successives du client." decoding="async" loading="lazy" src="../images/sae302_simu1.png">
+                    </a>
+                    <figcaption class="galerie-legende"><strong>Preuve — Serveur TCP en fonctionnement (AC23.03), 8 novembre 2026.</strong> Le terminal montre une écoute sur le port 5000, des connexions successives après deux interruptions et la poursuite de la simulation. Les passages prioritaires sont signalés à 40 m et 48,6 m du feu. Cette trace illustre le fonctionnement de la partie serveur à laquelle j’ai contribué ; les règles de priorité relèvent du moteur de simulation collectif. Les adresses IPv6 publiques ont été masquées pour la publication.</figcaption>
+                </figure>
+                <p><strong>Recette collective complémentaire :</strong> <a href="#resultats">captures de la carte et du tableau de bord du 8 novembre 2026</a>. Elles montrent l’exploitation des données transmises par la partie réseau.</p>
+            </section>
+            <!-- RT1 — Administrer -->
+            <section aria-labelledby="titre-rt1" class="bloc" id="rt1">
+                <div class="bloc-titre">
+                    <span class="bloc-num">4</span>
+                    <h2 id="titre-rt1">RT1 — Administrer</h2>
+                </div>
+                <p><strong>Administrer les réseaux et l’Internet.</strong></p>
+                <h3 class="sae-matrix-title texte-bleu">1. Contexte de la compétence &amp; situation professionnelle</h3>
+                <p>Le développement de la maquette a été réparti entre les trois membres du groupe. Benjamin s’est principalement occupé de la répartition initiale des tâches, à laquelle j’ai participé modestement. Mon rôle était de développer la partie réseau et les fonctions GPS, tout en suivant l’avancement collectif à travers les comptes rendus hebdomadaires.</p>
+                <p>Mon code devait s’intégrer au moteur de Lucas et à l’interface de Benjamin. La difficulté était donc de coordonner notre travail, de communiquer sur les interfaces entre modules et de résoudre ensemble les incompatibilités.</p>
+                <h3 class="sae-matrix-title texte-bleu">2. Apprentissages critiques (AC) ciblés</h3>
+                <p><strong>AC21.06 — Travailler en équipe pour développer ses compétences professionnelles</strong></p>
+                <p>Ce projet m’a permis de mobiliser cet apprentissage critique en partageant mon code, en prenant en compte les retours de mes coéquipiers, en recueillant les informations nécessaires aux comptes rendus et en synthétisant nos usages de l’intelligence artificielle. Les traces ci-dessous montrent les échanges de travail, les contributions au dépôt et la documentation collective.</p>
+                <h3 class="sae-matrix-title texte-bleu">3. Description réflexive de l’activité</h3>
+                <p>Nous communiquions par messages et lors de réunions en cours. J’ai participé à la rédaction de tous les comptes rendus hebdomadaires : je discutais avec Lucas et Benjamin ou je récupérais les messages dans lesquels ils décrivaient leurs tâches réalisées. Je regroupais ensuite les informations sur l’avancement, les difficultés et les objectifs à venir. J’ai également réalisé l’IA-graphie du groupe en m’appuyant sur les conversations avec l’IA de mes coéquipiers ainsi que sur ma propre utilisation. J’ai relu le bilan final rédigé par Benjamin. Ma participation au cahier des charges est restée limitée à quelques relectures et modifications.</p>
+                <p>Lors de l’intégration, Benjamin a rencontré des problèmes avec mon code. Nous avons échangé sur le fonctionnement attendu du serveur ; j’ai adapté ce dernier pour utiliser la classe <code>ServeurSimulation</code> et transmettre un état complet de la simulation. Benjamin a ensuite participé au raccordement final du client et à l’arrêt propre du thread. La mise en commun de nos travaux a permis d’obtenir une application communicante.</p>
+                <p>Avec le recul, nous aurions dû définir dès le début les interfaces entre modules et tester une première version minimale de bout en bout. Le diagramme de Gantt illustre notamment le décalage entre le calendrier prévu et le développement effectif de la partie réseau. Les comptes rendus m’ont permis de suivre le travail de chacun, mais le suivi des tâches ne suffit pas si les dépendances techniques ne sont pas anticipées. Pour un prochain projet, je proposerais des points d’intégration réguliers et un format JSON commun défini avant le codage.</p>
+                <h3 class="sae-matrix-title texte-bleu">4. Liste des traces et des preuves (vérifiables)</h3>
+                <div class="galerie-preuves">
+                    <article class="preuve-card sae-code-proof bilan-carte--large">
+                        <div class="preuve-visuel">
+                            <strong>07</strong>
+                            <span>AC21.06</span>
+                        </div>
+                        <div class="preuve-detail">
+                            <h4>Comptes rendus hebdomadaires</h4>
+                            <p>J’ai participé à la rédaction des cinq comptes rendus. Ils permettent de suivre l’avancement du groupe et de conserver une trace des responsabilités. Par exemple, le compte rendu du 14 au 18 septembre 2026 indique, pour ma partie :</p>
+                            <blockquote>« Apprentissage du cours »<br>« Début du codage des fonctions utilitaires »</blockquote>
+                            <p class="texte-gris">Source : compte rendu n°2, rubrique « Répartition du travail », Quentin ALTINOK. Cet extrait atteste du travail qui m’était attribué ; les comptes rendus sont des documents collectifs et ne suffisent pas à identifier l’auteur de chaque phrase.</p>
+                            <!-- PDF des cinq comptes rendus dans documents/. -->
+                            <div class="sources-grid">
+                                <a class="source-card" href="../documents/Compte_rendu_1.pdf" rel="noopener noreferrer" target="_blank"><strong>Compte rendu n°1</strong><span>Consulter le PDF ↗</span></a>
+                                <a class="source-card" href="../documents/Compte_rendu_2.pdf" rel="noopener noreferrer" target="_blank"><strong>Compte rendu n°2</strong><span>Consulter le PDF ↗</span></a>
+                                <a class="source-card" href="../documents/Compte_rendu_3.pdf" rel="noopener noreferrer" target="_blank"><strong>Compte rendu n°3</strong><span>Consulter le PDF ↗</span></a>
+                                <a class="source-card" href="../documents/Compte_rendu_4.pdf" rel="noopener noreferrer" target="_blank"><strong>Compte rendu n°4</strong><span>Consulter le PDF ↗</span></a>
+                                <a class="source-card" href="../documents/Compte_rendu_5.pdf" rel="noopener noreferrer" target="_blank"><strong>Compte rendu n°5</strong><span>Consulter le PDF ↗</span></a>
+                            </div>
+                            <p><a href="https://github.com/debenji68/SAE-3.02/tree/main/livrables" rel="noopener noreferrer" target="_blank">Dossier des livrables du groupe sur GitHub ↗</a></p>
+                        </div>
+                    </article>
+
+                    <article class="preuve-card">
+                        <div class="preuve-visuel">
+                            <strong>08</strong>
+                            <span>AC21.06</span>
+                        </div>
+                        <div class="preuve-detail">
+                            <h4>Adaptation du code et collaboration</h4>
+                            <p>Le commit personnel <code>58807b3</code> montre comment j’ai restructuré le serveur pour l’intégrer à la simulation. Le README identifie mon rôle dans le réseau et le GPS. Ces éléments illustrent mon apport technique à l’intégration collective, sans prétendre que j’ai réalisé seul celle-ci.</p>
+                            <p><a href="https://github.com/debenji68/SAE-3.02/commit/58807b341cde4fc8102d267a341018e051b86d82" rel="noopener noreferrer" target="_blank">Consulter mon commit ↗</a></p>
+                            <p><a href="https://github.com/debenji68/SAE-3.02#readme" rel="noopener noreferrer" target="_blank">Répartition des rôles et architecture du groupe ↗</a></p>
+                        </div>
+                    </article>
+
+                    <article class="preuve-card">
+                        <div class="preuve-visuel">
+                            <strong>09</strong>
+                            <span>AC21.06 · CE3.02</span>
+                        </div>
+                        <div class="preuve-detail">
+                            <h4>Réalisation de l’IA-graphie</h4>
+                            <p>J’ai rassemblé et organisé les informations issues des chats de Lucas et Benjamin et de mon propre usage de l’IA pour réaliser le document collectif. Cette synthèse permet de tracer l’origine des aides reçues et de distinguer les apports individuels.</p>
+                            <p><a href="#ia">Voir ma déclaration d’utilisation de l’IA</a></p>
+                            <p><a href="../documents/IAGraphie.pdf" rel="noopener noreferrer" target="_blank">Consulter l’IA-graphie du groupe ↗</a></p>
+                        </div>
+                    </article>
+                </div>
+
+                <figure class="sae-capture galerie-item">
+                    <a href="../images/sae302_gantt.png" rel="noopener noreferrer" target="_blank">
+                        <img alt="Diagramme de Gantt comparant le planning prévu et réel au 29 octobre 2026" decoding="async" loading="lazy" src="../images/sae302_gantt.png">
+                    </a>
+                    <figcaption class="galerie-legende"><strong>Analyse du planning — état au 29 octobre 2026.</strong> Le gris représente le prévisionnel, le bleu le travail observé. La partie réseau et GPS s’étend au-delà de son échéance prévue. Ce diagramme collectif, issu du bilan du projet, illustre le besoin d’anticiper les étapes d’intégration et les tests ; il n’est pas présenté comme ma propre réalisation.</figcaption>
+                </figure>
+            </section>
+            <!-- Résultats de l’application -->
+            <section aria-labelledby="titre-resultats" class="bloc" id="resultats">
+                <div class="bloc-titre">
+                    <span class="bloc-num">5</span>
+                    <h2 id="titre-resultats">Résultats de l’application</h2>
+                </div>
+                <p>Les captures suivantes montrent la maquette en fonctionnement. Elles constituent des preuves du résultat collectif et de l’intégration de nos différents modules.</p>
+                <div class="sae-captures-grid synthese-grille">
+                    <figure class="sae-capture galerie-item">
+                        <a href="../images/sae302_simu3.png" rel="noopener noreferrer" target="_blank">
+                            <img alt="Interface PyQt6 représentant un carrefour, les feux et les véhicules." decoding="async" loading="lazy" src="../images/sae302_simu3.png">
+                        </a>
+                        <figcaption class="galerie-legende"><strong>Preuve — Visualisation du carrefour, 8 novembre 2026.</strong> Les véhicules et les feux sont représentés sur les deux axes routiers. Cette capture illustre l’intégration du moteur de simulation de Lucas, du réseau et des fonctions GPS auxquels j’ai contribué, et de l’interface de Benjamin. Une image fixe ne permet pas à elle seule de démontrer la fluidité de l’affichage.</figcaption>
+                    </figure>
+
+                    <figure class="sae-capture galerie-item">
+                        <a href="../images/sae302_simu2.png" rel="noopener noreferrer" target="_blank">
+                            <img alt="Tableau de bord PyQt6 avec quatre passages prioritaires, vitesse moyenne et nombre de véhicules." decoding="async" loading="lazy" src="../images/sae302_simu2.png">
+                        </a>
+                        <figcaption class="galerie-legende"><strong>Preuve — Tableau de bord de la simulation, 8 novembre 2026.</strong> L’interface affiche notamment 4 passages prioritaires, une vitesse moyenne de 15,7 km/h, un temps simulé de 15,2 s et 3 véhicules dans la zone. Ce résultat collectif illustre l’exploitation des données reçues par le client TCP. L’interface et la base de données ont été développées par Benjamin.</figcaption>
+                    </figure>
+                </div>
+            </section>
+            <!-- Bilan personnel et axes d’amélioration -->
+            <section aria-labelledby="titre-bilan" class="bloc" id="bilan">
+                <div class="bloc-titre">
+                    <span class="bloc-num">6</span>
+                    <h2 id="titre-bilan">Bilan personnel et axes d’amélioration</h2>
+                </div>
+                <h3>Ce que j’ai appris</h3>
+                <p>Au début du projet, je ne savais pas programmer des sockets ni des threads. Je suis maintenant capable de réaliser des programmes simples utilisant ces notions. J’ai aussi progressé dans la sérialisation JSON, le travail collaboratif et le suivi d’un projet grâce à la rédaction des comptes rendus. Les parties complexes de QThread et du module GPS restent des sujets sur lesquels je dois gagner en autonomie.</p>
+                <h3>Limites du projet</h3>
+                <p>Le serveur final ne prend en charge qu’un client à la fois, avec possibilité de reconnexion. Le système V2V et le calcul d’itinéraire optimal n’ont pas été réalisés. Le chiffrement et l’authentification des échanges restent des améliorations à étudier : la maquette n’est pas présentée comme un service sécurisé exposable à Internet.</p>
+                <h3>Mes axes de progression</h3>
+                <ul>
+                    <li>Être plus autonome dans la réalisation d’un serveur et d’un client TCP, ainsi que dans l’utilisation des threads.</li>
+                    <li>Définir un contrat d’échange JSON commun avant le développement et tester la fragmentation ainsi que la reconnexion.</li>
+                    <li>Prévoir l’intégration et les tests de bout en bout dès le début du projet.</li>
+                    <li>Approfondir les fonctions GPS et vérifier systématiquement le code obtenu avec l’IA.</li>
+                </ul>
+                <p>Le suivi du projet par les comptes rendus a constitué une part importante de ma contribution. Pour mes prochains projets, je souhaite associer cette organisation à une meilleure autonomie technique.</p>
+            </section>
+            <!-- Livrables et documentation -->
+            <section aria-labelledby="titre-preuves" class="bloc" id="preuves">
+                <div class="bloc-titre">
+                    <span class="bloc-num">7</span>
+                    <h2 id="titre-preuves">Livrables et documentation</h2>
+                </div>
+                <p>Les documents ci-dessous complètent les preuves détaillées sous chaque compétence. Je présente les comptes rendus et l’IA-graphie, auxquels j’ai contribué directement, ainsi que le dépôt collectif. Le cahier des charges n’est pas présenté comme une réalisation personnelle.</p>
+                <div class="sources-grid">
+                    <a class="source-card" href="https://github.com/debenji68/SAE-3.02" rel="noopener noreferrer" target="_blank"><strong>Dépôt GitHub — SAÉ 3.02</strong><span>Code et documentation du projet ↗</span></a>
+                    <a class="source-card" href="https://github.com/debenji68/SAE-3.02/commit/58807b341cde4fc8102d267a341018e051b86d82" rel="noopener noreferrer" target="_blank"><strong>Commit personnel 58807b3</strong><span>Modification du serveur TCP ↗</span></a>
+                    <a class="source-card" href="#rt1"><strong>Comptes rendus hebdomadaires</strong><span>Les cinq PDF et leur analyse</span></a>
+                    <a class="source-card" href="#ia"><strong>IA-graphie</strong><span>Traçabilité de l’utilisation de l’IA</span></a>
+                </div>
+            </section>
+            <!-- Utilisation de l’intelligence artificielle -->
+            <section aria-labelledby="titre-ia" class="bloc" id="ia">
+                <div class="bloc-titre">
+                    <span class="bloc-num">8</span>
+                    <h2 id="titre-ia">Utilisation de l’intelligence artificielle</h2>
+                </div>
+                <p>J’ai écrit les premières versions du serveur et du client TCP seul. J’ai ensuite utilisé l’intelligence artificielle pour m’aider à coder certaines parties, notamment QThread et les signaux Qt, et pour comprendre le fonctionnement des sockets et des threads ainsi qu’identifier et corriger des erreurs.</p>
+                <p>Pour le module GPS, j’ai utilisé l’IA aussi bien pour la classe Haversine que pour les conversions entre mètres, coordonnées géographiques et pixels. Je distingue ces parties assistées de mes premières versions réseau réalisées seul. L’intégration finale a également bénéficié du travail de Benjamin.</p>
+                <p>J’ai réalisé l’IA-graphie du groupe à partir des chats de Lucas et Benjamin avec l’intelligence artificielle, de leurs contributions et de ma propre utilisation. Mon rôle a été de rassembler et de structurer ces éléments dans un document commun, et non de rédiger à leur place les échanges qu’ils avaient eus avec l’IA.</p>
+                <p>Cette expérience m’a permis de comprendre que l’IA peut être utile pour développer un programme et apprendre de nouvelles notions. Je dois néanmoins être capable de vérifier, d’expliquer et de modifier le code obtenu afin de gagner en autonomie.</p>
+                <!-- PDF de l’IA-graphie dans documents/. -->
+                <div class="sources-grid">
+                    <a class="source-card" href="../documents/IAGraphie.pdf" rel="noopener noreferrer" target="_blank"><strong>IA-graphie du projet</strong><span>Consulter le PDF ↗</span></a>
+                </div>
+            </section>
+            <nav class="nav-projets">
+                <a href="../index.html#projets">← Retour à tous les projets</a>
+                <a href="https://github.com/Quentin680" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+            </nav>
+        </main>
+        <!-- Pied de page -->
+        <footer class="footer">
+            <p>Quentin ALTINOK · BUT R&amp;T · 2026</p>
+        </footer>
+    </body>
 </html>
