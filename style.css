@@ -1370,3 +1370,190 @@ ul {
 .mb-1        { margin-bottom: 0.5rem; }
 .mb-2        { margin-bottom: 1rem; }
 .mt-2        { margin-top: 1rem; }
+
+
+/* 2026 · portfolio v2 — cartes de compétences, preuves et projet SAE302 */
+.competences-grille {grid-template-columns: repeat(3,minmax(0,1fr));}
+.competence-carte {display:flex;flex-direction:column;min-height:225px;}
+.competence-pending {font-size:.77rem;color:var(--gris-texte);font-style:italic;padding:.35rem 0;}
+.projet-carte-image-placeholder {width:100%;height:100%;opacity:1;display:flex;align-items:center;justify-content:center;}
+.visuel-sae {width:100%;height:100%;display:flex;flex-direction:column;gap:.35rem;align-items:center;justify-content:center;color:var(--bleu-sombre);background:linear-gradient(135deg,#e8f1ff,#f8fbff);font-family:'DM Serif Display',serif;font-size:2.1rem;letter-spacing:.01em;}
+.visuel-sae small {font-family:Inter,system-ui,sans-serif;font-size:.75rem;letter-spacing:0;font-weight:600;color:var(--gris-texte);}
+.projet-carte--vedette {border-color:#bfdbfe;}
+.semestre-3 {margin-top:2.4rem;}
+.methode-grille {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;}
+.methode-etape {border:1px solid var(--gris-bordure);background:var(--gris-fond);padding:1.25rem;border-radius:var(--rayon);}
+.methode-etape strong {font-size:.88rem;color:var(--bleu);}
+.methode-etape h3 {font-size:1.05rem;margin:.5rem 0;}
+.methode-etape p {font-size:.83rem;color:var(--gris-texte);}
+.body-projet .bloc>p {color:var(--texte);max-width:900px;line-height:1.8;}
+.body-projet .bloc>p+p {margin-top:-.6rem;}
+.body-projet .projet-corps {gap:3rem;}
+.architecture-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.65fr) minmax(0,1fr);gap:1rem;align-items:stretch;}
+.arch-node {border:1px solid #bfdbfe;border-radius:12px;padding:1.5rem;background:#f7fbff;display:flex;flex-direction:column;gap:.65rem;}
+.arch-node>span {color:var(--bleu);font-size:.82rem;font-weight:700;}
+.arch-node>strong {font-size:1rem;}
+.arch-node>p {font-size:.85rem;color:var(--gris-texte);}
+.arch-node .arch-sub {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#e1edff;border-radius:6px;padding:.55rem;font-size:.79rem;overflow-wrap:anywhere;}
+.arch-link {border:1px dashed #93c5fd;border-radius:12px;background:white;display:flex;flex-direction:column;gap:.25rem;align-items:center;justify-content:center;padding:1rem;text-align:center;}
+.arch-link::before {content:'↔';font-size:2.2rem;color:var(--bleu);line-height:1;}
+.arch-link span {font-size:.75rem;color:var(--gris-texte);}
+.arch-link strong {font-family:ui-monospace,monospace;font-size:.88rem;color:var(--bleu-sombre);}
+.roles-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.role-item {display:flex;flex-direction:column;gap:.55rem;background:var(--gris-fond);border:1px solid var(--gris-bordure);border-radius:8px;padding:1rem;}
+.role-item strong {font-family:ui-monospace,Consolas,monospace;font-size:.83rem;color:var(--bleu-sombre);overflow-wrap:anywhere;}
+.role-item span {font-size:.84rem;color:var(--gris-texte);}
+.galerie-preuves {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;}
+.preuve-card {border:1px solid var(--gris-bordure);border-radius:10px;overflow:hidden;background:var(--blanc);display:flex;flex-direction:column;}
+.preuve-visuel {background:repeating-linear-gradient(135deg,#f4f8ff,#f4f8ff 12px,#eef4fe 12px,#eef4fe 24px);min-height:135px;display:flex;gap:.75rem;align-items:center;justify-content:center;flex-direction:column;color:var(--gris-texte);}
+.preuve-visuel strong {font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--bleu);}
+.preuve-visuel span {font-size:.8rem;}
+.preuve-detail {padding:1.25rem;display:flex;flex-direction:column;gap:.7rem;flex:1;}
+.preuve-detail h3 {font-size:1rem;color:var(--texte);}
+.preuve-detail p {font-size:.86rem;color:var(--gris-texte);line-height:1.6;}
+.preuve-detail a {margin-top:auto;font-size:.82rem;font-weight:600;}
+.preuve-attendue {border-left:3px solid #93c5fd;padding-left:.75rem;}
+.sources-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.source-card {border:1px solid var(--gris-bordure);padding:1.25rem;border-radius:8px;display:flex;flex-direction:column;gap:.5rem;text-decoration:none;}
+.source-card strong {color:var(--texte);}
+.source-card span {color:var(--bleu);font-size:.84rem;}
+#accueil {background-image:linear-gradient(120deg,rgba(239,246,255,.95),rgba(255,255,255,.97)),radial-gradient(circle at 90% 10%,#bfdbfe,transparent 55%);}
+.bilan-carte h3 {margin-bottom:.55rem;}
+@media (max-width:950px) {
+ .methode-grille {grid-template-columns:repeat(2,1fr);}
+ .competences-grille {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .architecture-grid {grid-template-columns:1fr;}
+ .arch-link {min-height:100px;}
+ .arch-link::before {content:'↕';}
+}
+@media (max-width:640px) {
+ :root {--nav-h: 112px;}
+ .nav {height:var(--nav-h);min-height:var(--nav-h);}
+ .nav-interieur {flex-wrap:wrap;gap:0;padding:.5rem 1rem;}
+ .nav-liens {display:flex;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;margin-top:.35rem;padding-bottom:.15rem;scrollbar-width:thin;}
+ .nav-liens li {white-space:nowrap;flex-shrink:0;}
+ .nav-liens a {font-size:.78rem;padding:.3rem .55rem;}
+ .hero-photo-zone {display:flex;}
+ .hero-photo {width:140px;height:140px;}
+ .competences-grille,.methode-grille,.galerie-preuves,.roles-grid,.sources-grid {grid-template-columns:1fr;}
+ .body-projet .projet-entete {padding-top:calc(var(--nav-h) + 2rem);}
+ .body-projet .projet-entete-interieur {padding:0 1rem;}
+ .preuve-visuel {min-height:115px;}
+ .nav-projets {flex-wrap:wrap;}
+}
+
+/* Photo d’origine externe : initiales visibles en l’absence d’image. */
+.hero-avatar {position:relative;width:180px;height:180px;border:3px solid var(--bleu);border-radius:50%;background:#dbeafe;box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center;}
+.hero-initials {font-family:'DM Serif Display',Georgia,serif;font-size:3rem;color:var(--bleu-sombre);line-height:1;}
+.hero-avatar .hero-photo {position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:50%;box-shadow:none;object-fit:cover;}
+.hero-avatar .hero-photo[hidden]{display:none!important;}
+@media(max-width:640px){.hero-avatar{width:140px;height:140px;}}
+
+/* SAÉ 3.02 : captures et extraits Python */
+.sae302-page .sae-capture {
+    margin: 1.25rem 0;
+    min-width: 0;
+}
+
+.sae302-page .sae-capture img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #d5dbe3;
+    border-radius: 8px;
+}
+
+.sae302-page .sae-capture figcaption {
+    margin-top: .65rem;
+    font-size: .92rem;
+    line-height: 1.55;
+}
+
+.sae302-page .sae-captures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.sae302-page .sae-captures-grid .sae-capture {
+    margin: .5rem 0;
+}
+
+.sae302-page .sae-code-proof {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.sae302-page .sae-code {
+    margin: .85rem 0;
+    padding: 1rem;
+    background: #14233a;
+    color: #e7eef9;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: .86rem;
+    line-height: 1.65;
+    tab-size: 4;
+}
+
+.sae302-page .sae-code code {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    font-family: Consolas, Monaco, monospace;
+    white-space: pre;
+}
+
+.sae302-page .sae-matrix-title {
+    margin-top: 2rem;
+    padding: .65rem .85rem;
+    border-left: 4px solid #2563eb;
+    background: rgba(37,99,235,.07);
+    border-radius: 0 6px 6px 0;
+}
+
+.sae302-page .bloc > h4 {
+    margin: 1.15rem 0 .45rem;
+    font-size: 1rem;
+}
+
+.sae302-page .sae-capture img {
+    object-fit: contain;
+}
+
+.sae302-page .preuve-detail .sources-grid {
+    margin: 1rem 0;
+}
+
+.sae302-page .preuve-detail blockquote {
+    margin: .8rem 0;
+    padding: .7rem 1rem;
+    border-left: 3px solid #2563eb;
+}
+
+.sae302-page .sae-code-proof {
+    overflow: hidden;
+}
+
+.sae302-page .preuve-detail {
+    overflow-wrap: anywhere;
+}
+
+.sae302-page .sae-capture.galerie-item {
+    background: transparent;
+    border: 0;
+    overflow: visible;
+}
+
+.sae302-page .sae-capture .galerie-legende {
+    padding: 0;
+    border: 0;
+    font-style: normal;
+    color: var(--texte);
+}
+
+.sae302-page .sae-code {
+    max-width: 100%;
+    min-width: 0;
+}
